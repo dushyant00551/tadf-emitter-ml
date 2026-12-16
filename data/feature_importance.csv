@@ -1,0 +1,13 @@
+feature,importance
+MolLogP,0.2505
+NumHDonors,0.2352
+MolWt,0.2141
+TPSA,0.1912
+NumAromaticRings,0.1826
+NumN,0.1328
+BertzCT,0.1072
+MolMR,0.088
+NumRotBonds,0.0849
+NumS,0.0661
+NumRings,0.0253
+NumHAcceptors,0.0197
