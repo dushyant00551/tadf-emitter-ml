@@ -12,7 +12,8 @@ C = {"obs": "#4C72B0", "pred": "#DD8452", "ref": "#555555"}
 plt.rcParams.update({"figure.dpi": 150, "font.size": 9, "axes.grid": True,
                      "grid.alpha": 0.25, "axes.spines.top": False, "axes.spines.right": False})
 
-def main():
+def main() -> None:
+    """Write the four figures, the importance table and the largest errors."""
     d = np.load("data/features.npz"); D, F, Y = d["D"], d["F"], d["y"]
     scaf = pd.read_csv("data/scaffolds.csv")["scaffold"].values
     P = np.load("data/preds_scaffold.npz")

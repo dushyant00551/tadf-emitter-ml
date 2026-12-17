@@ -12,12 +12,14 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 SEED = 42
 from featurise import DESC
 
-def sc(y, p):
+def sc(y, p) -> dict[str, float]:
+    """Mean absolute error, root mean squared error and R2 for one set of predictions."""
     return {"MAE": float(mean_absolute_error(y, p)),
             "RMSE": float(np.sqrt(mean_squared_error(y, p))),
             "R2": float(r2_score(y, p))}
 
-def main():
+def main() -> None:
+    """Compare models on both targets under random and scaffold-grouped CV."""
     d = np.load("data/features.npz")
     D, F, Y = d["D"], d["F"], d["y"]
     XD = D.astype(np.float32)

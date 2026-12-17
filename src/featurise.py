@@ -11,7 +11,8 @@ DESC = ["MolWt","MolLogP","TPSA","NumRings","NumAromaticRings","FractionCSP3",
         "NumRotBonds","NumHDonors","NumHAcceptors","HeavyAtoms","MolMR",
         "NumN","NumO","NumS","NumAromaticHeterocycles","BertzCT","NumSp2"]
 
-def _desc(mol):
+def _desc(mol) -> list[float]:
+    """Seventeen interpretable RDKit descriptors for one molecule."""
     syms = [a.GetSymbol() for a in mol.GetAtoms()]
     return [Descriptors.MolWt(mol), Crippen.MolLogP(mol), rdMolDescriptors.CalcTPSA(mol),
             rdMolDescriptors.CalcNumRings(mol), rdMolDescriptors.CalcNumAromaticRings(mol),
@@ -22,7 +23,8 @@ def _desc(mol):
             rdMolDescriptors.CalcNumAromaticHeterocycles(mol), Descriptors.BertzCT(mol),
             sum(a.GetHybridization() == Chem.HybridizationType.SP2 for a in mol.GetAtoms())]
 
-def _one(smi):
+def _one(smi: str):
+    """Descriptors, Morgan fingerprint and Murcko scaffold for one SMILES string."""
     mol = Chem.MolFromSmiles(smi)
     if mol is None:
         return None
@@ -31,7 +33,8 @@ def _one(smi):
     scaf = Chem.MolToSmiles(core) or "ACYCLIC"
     return _desc(mol), np.frombuffer(bytes(fp.ToBitString(), "ascii"), dtype=np.uint8) - 48, scaf
 
-def run():
+def run() -> None:
+    """Featurise every molecule and write features.npz and scaffolds.csv."""
     df = pd.read_csv("data/gdb13_tadf.csv")
     df.columns = ["smiles", "st_gap", "osc", "multi", "time_s"]
     before = len(df)
