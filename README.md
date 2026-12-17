@@ -14,6 +14,10 @@ These two requirements pull against each other, which is why screening matters.
 Computing them properly means a quantum chemistry calculation per molecule. This project
 asks a cheaper question: **how far can you get from the structure alone?**
 
+![Target distributions](figures/01_distributions.png)
+
+*Left: singlet–triplet gap, the quantity to minimise. Right: oscillator strength, to maximise.*
+
 ## Data
 
 | | |
@@ -59,6 +63,14 @@ structural family the model has never seen?*
 | Mean baseline | 0.093 | 0.093 | 0.00 |
 | Gradient boosting + fingerprints | 0.068 | 0.069 | 0.46 |
 
+![Predicted against computed singlet-triplet gap](figures/02_pred_vs_actual.png)
+
+*Predicted against computed singlet–triplet gap, scaffold-grouped cross-validation.*
+
+![Random against scaffold split](figures/04_split_comparison.png)
+
+*Random and scaffold splits differ by only 0.004 eV — see below for why.*
+
 ## What the numbers mean
 
 **The model beats the baseline by about a third.** Predicting the mean gives 0.323 eV of
@@ -80,6 +92,11 @@ the singlet–triplet gap depends on the spatial overlap of the frontier orbital
 single descriptor captures and which behaves non-additively.
 
 ## What the model uses
+
+![Permutation importance](figures/03_feature_importance.png)
+
+*Permutation importance on a held-out scaffold fold.*
+
 
 Permutation importance on a held-out scaffold fold:
 
