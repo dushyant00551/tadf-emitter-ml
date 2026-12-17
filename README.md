@@ -129,6 +129,11 @@ model is detecting donor–acceptor character indirectly, through its chemical f
 - No new quantum chemistry was run in this project.
 - The exact level of theory behind the labels is undocumented in the source repository.
 
+## Walkthrough
+
+`notebooks/tadf_emitter_walkthrough.ipynb` steps through the targets, both validation schemes, feature importance and the parity
+plot on a 60,000-molecule sample, so it runs in a couple of minutes, with the output of each step visible.
+
 ## Reproducing
 
 ```bash
@@ -141,6 +146,7 @@ python src/figures.py     # writes figures/
 ## Files
 
 ```
+notebooks/         a step-by-step walkthrough of the analysis
 src/featurise.py   SMILES -> descriptors, fingerprints, Murcko scaffolds
 src/model.py       baselines and models under both CV schemes
 src/figures.py     distributions, parity plot, importance, split comparison
