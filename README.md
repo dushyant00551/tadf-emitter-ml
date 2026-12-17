@@ -14,6 +14,11 @@ These two requirements pull against each other, which is why screening matters.
 Computing them properly means a quantum chemistry calculation per molecule. This project
 asks a cheaper question: **how far can you get from the structure alone?**
 
+> **Result at a glance** — gradient boosting on RDKit descriptors and Morgan fingerprints
+> predicts the singlet–triplet gap to **0.221 eV MAE** (R² 0.51) across **386,980 molecules**
+> under scaffold-grouped validation, against a 0.323 eV mean baseline. Oscillator strength
+> reaches 0.069 MAE against a 0.093 baseline.
+
 ![Target distributions](figures/01_distributions.png)
 
 *Left: singlet–triplet gap, the quantity to minimise. Right: oscillator strength, to maximise.*
